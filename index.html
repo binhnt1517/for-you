@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>for tiny M. 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Quicksand',sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
+:root{--pink-light:#fff0f5;--pink-soft:#ffe4ec;--pink-med:#ffb3c6;--pink-accent:#ff8fab;--pink-deep:#ff6b8a;--pink-dark:#e05780;--txt:#8b3a62;--txt-light:#c9607e}
+
+/* ===== INTRO ===== */
+#intro{position:fixed;inset:0;background:linear-gradient(160deg,#fff5f8,#ffe8ef 40%,#ffd6e0);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1000;cursor:pointer;transition:all 1s cubic-bezier(.4,0,.2,1)}
+#intro.open{opacity:0;transform:scale(1.15);pointer-events:none}
+
+.envelope{position:relative;width:200px;height:152px;margin-bottom:8px}
+.env-back{position:absolute;inset:0;background:#fff;border-radius:10px;box-shadow:0 10px 40px rgba(255,107,138,.2)}
+.env-flap{position:absolute;top:0;left:0;width:100%;height:76px;background:linear-gradient(180deg,#fff,#fff8fa);clip-path:polygon(0 0,50% 100%,100% 0);transform-origin:top center;z-index:2;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+#intro.opening .env-flap{transform:rotateX(180deg)}
+.env-front{position:absolute;bottom:0;left:0;width:100%;height:62%;background:linear-gradient(0deg,#fff,#fff5f8);border-radius:0 0 10px 10px;z-index:3}
+.env-front::before,.env-front::after{content:'';position:absolute;top:0;width:50%;height:100%}
+.env-front::before{left:0;background:linear-gradient(135deg,transparent 45%,rgba(255,179,198,.15) 45%)}
+.env-front::after{right:0;background:linear-gradient(225deg,transparent 45%,rgba(255,179,198,.15) 45%)}
+.env-seal{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);z-index:5;width:44px;height:44px;background:#ff7597;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 12px rgba(255,107,138,.35);animation:heartbeat 1.6s ease-in-out infinite}
+
+.intro-name{font-family:'Caveat',cursive;font-size:40px;color:var(--pink-deep);margin-top:24px;opacity:0;animation:fadeUp 1s ease .3s forwards}
+.intro-sub{font-size:13px;color:var(--pink-accent);margin-top:14px;letter-spacing:2.5px;text-transform:lowercase;opacity:0;animation:fadeUp .8s ease .8s forwards,pulse 2s ease-in-out 1.6s infinite}
+
+/* ===== MAIN ===== */
+#main{position:fixed;inset:0;background:linear-gradient(160deg,#fff5f8,#ffe8ef 40%,#ffd6e0);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+
+/* Petals */
+.petal{position:fixed;border-radius:150% 0 150% 0;opacity:0;pointer-events:none;z-index:10}
+@keyframes fall{0%{opacity:0;transform:translateY(-5vh) rotate(0deg) translateX(0)}8%{opacity:.8}85%{opacity:.5}100%{opacity:0;transform:translateY(108vh) rotate(var(--spin)) translateX(var(--drift))}}
+
+/* Bokeh */
+.bokeh{position:fixed;border-radius:50%;background:radial-gradient(circle,var(--pink-med),transparent);pointer-events:none;animation:floatB 8s ease-in-out infinite}
+@keyframes floatB{0%,100%{transform:translateY(0) scale(1);opacity:.07}50%{transform:translateY(-25px) scale(1.12);opacity:.14}}
+
+/* Sparkles */
+.sparkle{position:fixed;width:4px;height:4px;pointer-events:none;z-index:15}
+.sparkle::before,.sparkle::after{content:'';position:absolute;background:#fff;border-radius:2px}
+.sparkle::before{width:4px;height:1px;top:1.5px;left:0}
+.sparkle::after{width:1px;height:4px;top:0;left:1.5px}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(0) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+
+/* Cat */
+.cat-wrap{margin-bottom:16px;opacity:0;transform:translateY(30px)}
+.cat-wrap.show{animation:catIn 1s ease forwards}
+.cat-wrap svg{width:150px;height:170px;filter:drop-shadow(0 6px 16px rgba(255,107,138,.18))}
+@keyframes catIn{to{opacity:1;transform:translateY(0)}}
+.cat-tail{animation:tailSway 2.8s ease-in-out infinite;transform-origin:145px 155px}
+@keyframes tailSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(12deg)}}
+.cat-eye-l,.cat-eye-r{animation:blink 3.5s ease infinite}
+.cat-eye-r{animation-delay:.1s}
+@keyframes blink{0%,90%,94%,100%{ry:5;cy:90}92%{ry:.5;cy:92}}
+.cat-body{animation:breathe 3.2s ease-in-out infinite;transform-origin:center 140px}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.015)}}
+.cat-paw-l{animation:pawWave 2s ease-in-out .5s infinite;transform-origin:68px 170px}
+@keyframes pawWave{0%,60%,100%{transform:rotate(0deg)}15%{transform:rotate(-10deg)}30%{transform:rotate(5deg)}45%{transform:rotate(-5deg)}}
+
+/* Message */
+.msg-box{text-align:center;padding:0 32px;max-width:460px;z-index:20}
+.msg{opacity:0;transform:translateY(14px);transition:all .8s cubic-bezier(.4,0,.2,1);margin-bottom:6px}
+.msg.on{opacity:1;transform:translateY(0)}
+.msg.hi{font-family:'Caveat',cursive;font-size:34px;color:var(--pink-deep);margin-bottom:14px}
+.msg.p{font-size:16px;color:var(--txt);line-height:1.7;font-weight:500}
+.msg.em{font-family:'Caveat',cursive;font-size:26px;color:var(--pink-dark);margin:10px 0}
+.msg.end{font-size:14px;color:var(--txt-light);margin-top:18px;font-style:italic;letter-spacing:.5px}
+
+/* Tap hint */
+.tap-hint{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--pink-med);letter-spacing:1.5px;z-index:30;opacity:0;transition:opacity 1s ease}
+.tap-hint.on{opacity:1}
+
+/* Click hearts */
+.pop{position:fixed;pointer-events:none;font-size:22px;z-index:999;animation:hpop 1.4s ease-out forwards}
+@keyframes hpop{0%{opacity:1;transform:translateY(0) scale(.4) rotate(0deg)}40%{opacity:1;transform:translateY(-35px) scale(1.15) rotate(-12deg)}100%{opacity:0;transform:translateY(-110px) scale(.7) rotate(20deg)}}
+
+/* Shared keyframes */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heartbeat{0%,100%{transform:translate(-50%,-50%) scale(1)}14%{transform:translate(-50%,-50%) scale(1.12)}28%{transform:translate(-50%,-50%) scale(1)}42%{transform:translate(-50%,-50%) scale(1.08)}56%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* Mobile */
+@media(max-width:420px){
+    .msg.hi{font-size:28px}
+    .msg.p{font-size:15px}
+    .msg.em{font-size:22px}
+    .cat-wrap svg{width:120px;height:136px}
+    .envelope{width:170px;height:130px}
+    .intro-name{font-size:34px}
+    .msg-box{padding:0 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro" onclick="open_env()">
+    <div class="envelope">
+        <div class="env-back"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal">🌸</div>
+        <div class="env-front"></div>
+    </div>
+    <div class="intro-name">for tiny M.</div>
+    <div class="intro-sub">tap to open</div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+    <div class="cat-wrap" id="cat">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <g class="cat-body">
+                <ellipse cx="100" cy="158" rx="42" ry="32" fill="#ffd6e0"/>
+                <g class="cat-paw-l"><ellipse cx="68" cy="176" rx="13" ry="8" fill="#ffc8d9"/><ellipse cx="68" cy="178" rx="4" ry="2.5" fill="#ffb3c6" opacity=".5"/></g>
+                <ellipse cx="132" cy="176" rx="13" ry="8" fill="#ffc8d9"/>
+                <ellipse cx="132" cy="178" rx="4" ry="2.5" fill="#ffb3c6" opacity=".5"/>
+            </g>
+            <g class="cat-tail">
+                <path d="M142 152Q178 120 172 158Q166 186 156 158" fill="none" stroke="#ffd6e0" stroke-width="9" stroke-linecap="round"/>
+                <circle cx="172" cy="138" r="4" fill="#ffc8d9"/>
+            </g>
+            <circle cx="100" cy="96" r="42" fill="#ffd6e0"/>
+            <polygon points="67,66 54,26 87,54" fill="#ffd6e0"/>
+            <polygon points="133,66 146,26 113,54" fill="#ffd6e0"/>
+            <polygon points="69,60 58,32 84,52" fill="#ffb3c6"/>
+            <polygon points="131,60 142,32 116,52" fill="#ffb3c6"/>
+            <ellipse class="cat-eye-l" cx="82" cy="90" rx="5.5" ry="5" fill="#555"/>
+            <ellipse class="cat-eye-r" cx="118" cy="90" rx="5.5" ry="5" fill="#555"/>
+            <circle cx="84" cy="88" r="2.2" fill="#fff"/>
+            <circle cx="120" cy="88" r="2.2" fill="#fff"/>
+            <ellipse cx="100" cy="101" rx="4" ry="3" fill="#ffb3c6"/>
+            <path d="M94 105Q100 112 106 105" fill="none" stroke="#d4849a" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M94 105Q97 108 100 106" fill="none" stroke="#d4849a" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M106 105Q103 108 100 106" fill="none" stroke="#d4849a" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="52" y1="92" x2="74" y2="96" stroke="#ddb5c4" stroke-width="1.1"/>
+            <line x1="50" y1="100" x2="74" y2="100" stroke="#ddb5c4" stroke-width="1.1"/>
+            <line x1="126" y1="96" x2="148" y2="92" stroke="#ddb5c4" stroke-width="1.1"/>
+            <line x1="126" y1="100" x2="150" y2="100" stroke="#ddb5c4" stroke-width="1.1"/>
+            <circle cx="68" cy="103" r="8" fill="#ffb3c6" opacity=".35"/>
+            <circle cx="132" cy="103" r="8" fill="#ffb3c6" opacity=".35"/>
+            <!-- cherry blossom on ear -->
+            <g transform="translate(130,58) rotate(12)">
+                <circle cx="0" cy="-6.5" r="4" fill="#ffc8d9"/><circle cx="6.2" cy="-2" r="4" fill="#ffc8d9"/>
+                <circle cx="3.8" cy="5.3" r="4" fill="#ffc8d9"/><circle cx="-3.8" cy="5.3" r="4" fill="#ffc8d9"/>
+                <circle cx="-6.2" cy="-2" r="4" fill="#ffc8d9"/><circle cx="0" cy="0" r="3" fill="#ff8fab"/>
+            </g>
+        </svg>
+    </div>
+
+    <div class="msg-box" id="msgs">
+        <div class="msg hi" data-d="600">hey, tiny M. 🌸</div>
+        <div class="msg p" data-d="1800">this little page has no reason to exist...</div>
+        <div class="msg p" data-d="3200">except that someone was thinking of you</div>
+        <div class="msg p" data-d="4500">and thought you should know —</div>
+        <div class="msg em" data-d="6000">your smile could make<br>cherry blossoms jealous 🌸</div>
+        <div class="msg p" data-d="7800">hope this makes your day a little sweeter</div>
+        <div class="msg p" data-d="9200">even just a tiny bit 💕</div>
+    </div>
+
+    <div class="tap-hint" id="hint">tap anywhere for a surprise</div>
+</div>
+
+<script>
+/* ---- intro ---- */
+let started=false;
+function open_env(){
+    if(started)return; started=true;
+    const el=document.getElementById('intro');
+    el.classList.add('opening');
+    setTimeout(()=>{el.classList.add('open');go()},750);
+}
+
+/* ---- petals ---- */
+function mkPetals(root,n,zBase){
+    const c=['#ffb3c6','#ffc8d9','#ff8fab','#ffd6e0','#ffccd5','#ffc0cb'];
+    for(let i=0;i<n;i++){
+        const p=document.createElement('div');p.className='petal';
+        const s=7+Math.random()*15,l=Math.random()*100,
+              dur=6+Math.random()*9,del=Math.random()*12,
+              dr=-60+Math.random()*120,sp=360+Math.random()*720;
+        p.style.cssText=`width:${s}px;height:${s}px;left:${l}%;background:${c[i%c.length]};--drift:${dr}px;--spin:${sp}deg;animation:fall ${dur}s linear ${del}s infinite;z-index:${zBase}`;
+        root.appendChild(p);
+    }
+}
+
+/* ---- bokeh ---- */
+function mkBokeh(){
+    const m=document.getElementById('main');
+    for(let i=0;i<7;i++){
+        const b=document.createElement('div');b.className='bokeh';
+        const s=50+Math.random()*130;
+        b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*5}s;animation-duration:${6+Math.random()*6}s`;
+        m.appendChild(b);
+    }
+}
+
+/* ---- sparkles ---- */
+function mkSparkles(){
+    const m=document.getElementById('main');
+    for(let i=0;i<15;i++){
+        const s=document.createElement('div');s.className='sparkle';
+        s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation:twinkle ${1.5+Math.random()*2.5}s ease-in-out ${Math.random()*4}s infinite`;
+        m.appendChild(s);
+    }
+}
+
+/* ---- messages ---- */
+function showMsgs(){
+    document.querySelectorAll('.msg').forEach(m=>{
+        setTimeout(()=>m.classList.add('on'),+m.dataset.d);
+    });
+    setTimeout(()=>document.getElementById('hint').classList.add('on'),12000);
+}
+
+/* ---- click interaction ---- */
+function initTap(){
+    const emoji=['🌸','✨','🩷'];
+    document.getElementById('main').addEventListener('click',e=>{
+        for(let i=0;i<4;i++){
+            const h=document.createElement('div');h.className='pop';
+            h.textContent=emoji[Math.floor(Math.random()*emoji.length)];
+            h.style.left=(e.clientX-11+(Math.random()-.5)*50)+'px';
+            h.style.top=(e.clientY-11)+'px';
+            h.style.animationDelay=(i*.12)+'s';
+            h.style.fontSize=(18+Math.random()*14)+'px';
+            document.body.appendChild(h);
+            setTimeout(()=>h.remove(),1800);
+        }
+    });
+}
+
+/* ---- go ---- */
+function go(){
+    mkPetals(document.getElementById('main'),35,10);
+    mkBokeh();mkSparkles();
+    document.getElementById('cat').classList.add('show');
+    showMsgs();initTap();
+}
+
+/* intro petals */
+mkPetals(document.getElementById('intro'),12,999);
+</script>
+</body>
+</html>
